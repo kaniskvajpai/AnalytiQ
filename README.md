@@ -4,9 +4,25 @@
 
 End-to-end exploratory analysis for a retail operations team: compare sales and profit by category, region, and customer segment; monitor order statuses and shipping lag; and turn the result into a filterable dashboard.
 
-> **Data notice:** The original Superstore dataset was generated with Faker and random values. The bundled 878-order snapshot is synthetic, stripped of direct identifiers, and reconciled against the original supplied EDA results. No production company or customer impact is claimed. The original `.pbix` was not supplied. A new native Power BI Project (PBIP/PBIR) is included with three report pages and a semantic model; static validation has passed, but opening/refreshing in Windows Power BI Desktop remains unverified. The Streamlit application was executed and tested.
+> **Data notice:** The original Superstore dataset was generated with Faker and random values. The bundled 878-order snapshot is synthetic, stripped of direct identifiers, and reconciled against the original supplied EDA results. No production company or customer impact is claimed. The original `.pbix` was not supplied. A new native Power BI Project (PBIP/PBIR) is included with three report pages and a semantic model; static validation has passed, and the project owner opened it in Windows Power BI Desktop and provided screenshots of all three rendered pages, including filtered and unfiltered views. The Streamlit application was executed and tested.
 
-![Aggregate portfolio overview](docs/overview.svg)
+## Power BI Desktop — report screenshots
+
+Actual screenshots supplied by the project owner after opening the native project in Windows Power BI Desktop. The charts display synthetic Superstore data, not production transactions.
+
+**Executive overview — East region selected (210 orders)**
+
+![Executive overview showing East region filter and 210 orders](docs/screenshots/powerbi-executive-east.png)
+
+**Categories & segments — all data (878 orders; 12.32M recorded sales; 3.00M recorded profit; 24.36% weighted margin)**
+
+![Categories and segments report with unfiltered totals](docs/screenshots/powerbi-categories-segments.png)
+
+**Fulfilment & inventory — Electronics selected (230 orders; 64 delivered; 50.43% returned or cancelled)**
+
+![Fulfilment and inventory report showing Electronics filter](docs/screenshots/powerbi-fulfilment-electronics.png)
+
+[Aggregate portfolio overview](docs/overview.svg) · [Native Power BI project](powerbi/AnalytIQ.pbip)
 
 ## Findings from the archived snapshot
 
@@ -78,7 +94,7 @@ This deliberately uses realistic-but-fictional categories/status proportions, co
 
 Open [`powerbi/AnalytIQ.pbip`](powerbi/AnalytIQ.pbip) **from a full local clone or extracted ZIP** in a current Windows Power BI Desktop release, then select **Refresh**. The project contains 3 pages (executive, categories/segments, operations), 21 visual definitions, 13 DAX measures, an import model and a Date relationship. Its default Power Query source embeds the bundled sanitized synthetic CSV; optionally set the DataFilePath parameter to a local Power BI-ready CSV.
 
-The [Power BI implementation guide](docs/powerbi.md) includes open/refresh steps, independent rebuild instructions and a verification checklist. The PBIR definition passed local official static validation; Desktop rendering, DAX execution, and refresh were **not** verified on Linux. It is a genuine text-based native project, not a fabricated .pbix. The browser and Streamlit dashboards are separate previews.
+The [Power BI implementation guide](docs/powerbi.md) includes open/refresh steps, independent rebuild instructions and a verification checklist. The PBIR definition passed Microsoft's official static validation (0 errors, 0 warnings). The Windows Desktop screenshots above show all three rendered report pages, slicer-filtered views and unfiltered headline KPIs consistent with the recomputed snapshot at displayed precision. Desktop execution and refresh were not independently automated on Linux, and a separate `.pbix` export has not been verified. The browser and Streamlit dashboards are separate previews.
 
 ## What was improved
 
@@ -96,7 +112,7 @@ notebooks/superstore_eda.ipynb            # Reproducible EDA
 sample_data/                            # Sanitized synthetic snapshot + Power BI fact
 reports/original_snapshot.json          # Aggregate results
 sql/analysis.sql                        # Business analysis queries
-docs/                                   # Data contract, visual preview, Power BI build
+docs/                                   # Desktop screenshots, data contract, preview and Power BI build
 tests/                                  # Data integrity, generator, UI and native definitions
 powerbi/                                # Native PBIP/PBIR report + TMSL semantic model
 ```

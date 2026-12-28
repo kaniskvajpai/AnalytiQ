@@ -1,6 +1,8 @@
 # Power BI Desktop rebuild instructions
 
-**Status:** the original `.pbix` has not been supplied. A new native PBIP/PBIR project is included, statically validated but not opened or refreshed in Windows Power BI Desktop.
+**Status:** the original `.pbix` has not been supplied. A new native PBIP/PBIR project is included and passed Microsoft's static report validation (0 errors, 0 warnings). The project owner opened it in Windows Power BI Desktop; screenshots show all three rendered pages, filtered views and headline totals consistent with the archived synthetic snapshot at displayed precision. Desktop refresh and DAX execution have not been independently automated; no separate `.pbix` export has been verified.
+
+See the actual Desktop screenshots: [Executive overview (East)](screenshots/powerbi-executive-east.png), [Categories & segments (all data)](screenshots/powerbi-categories-segments.png), and [Fulfilment & inventory (Electronics)](screenshots/powerbi-fulfilment-electronics.png).
 
 ## Open the native project
 
