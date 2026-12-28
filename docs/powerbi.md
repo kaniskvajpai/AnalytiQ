@@ -1,7 +1,18 @@
 # Power BI Desktop rebuild instructions
 
-**Status:** the original `.pbix` has not been supplied, so no native report is claimed or included.
-This document is an implementation guide for building the Power BI report from the validated Python export.
+**Status:** the original `.pbix` has not been supplied. A new native PBIP/PBIR project is included, statically validated but not opened or refreshed in Windows Power BI Desktop.
+
+## Open the native project
+
+1. Clone/download the complete repository (not just the .pbip file). Use a recent supported Power BI Desktop on Windows.
+2. Open `powerbi/AnalytIQ.pbip`. Keep the Report and SemanticModel folders alongside it.
+3. Select Refresh. The model uses an embedded sanitized synthetic extract by default. To use a replacement export, choose Transform data → Manage Parameters → DataFilePath and set the absolute path to an `orders_for_powerbi.csv` with the same schema; Close & Apply.
+4. Confirm all three pages render, slicers update the visuals, and the overview totals match the unfiltered numbers below. Save as PBIX locally once the report is verified, if desired. Do not publish a replacement dataset without reviewing its content.
+
+Microsoft references: [PBIP](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview), [PBIR](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report), and [semantic model files](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset).
+
+## Independent manual rebuild
+The following instructions are available if the native project needs to be repaired in Desktop.
 
 1. In Windows Power BI Desktop, choose Get Data → Text/CSV and import the bundled `sample_data/orders_for_powerbi.csv`. This is generated from the supplied synthetic snapshot, with direct identifiers removed. Alternatively run the Python pipeline on an authorized source CSV and use `artifacts/local/orders_for_powerbi.csv`.
 2. Rename the table **FactOrders**. Set order_key to whole number; order_date and ship_date to Date; recorded_sales, recorded_cost, and recorded_profit to decimal/fixed decimal number; stock_left and reorder_quantity to whole number; remaining dimensions to Text. Disable automatic date/time where practical.

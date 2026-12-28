@@ -7,3 +7,4 @@ artifacts/local/
 *.pbix
 *.pbit
 *.sqlite
+.pbi/

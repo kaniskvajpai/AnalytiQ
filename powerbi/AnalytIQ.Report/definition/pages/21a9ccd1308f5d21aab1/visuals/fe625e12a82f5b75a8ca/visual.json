@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "fe625e12a82f5b75a8ca",
+  "position": {
+    "x": 644,
+    "y": 520,
+    "width": 612,
+    "height": 168,
+    "z": 5844,
+    "tabOrder": 5844
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactOrders"
+                    }
+                  },
+                  "Property": "Stock Zero Rows"
+                }
+              },
+              "queryRef": "FactOrders.Stock Zero Rows",
+              "nativeQueryRef": "Stock Zero Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactOrders"
+                    }
+                  },
+                  "Property": "Auto Reorder Rows"
+                }
+              },
+              "queryRef": "FactOrders.Auto Reorder Rows",
+              "nativeQueryRef": "Auto Reorder Rows"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stock-related row counts'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

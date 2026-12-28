@@ -4,7 +4,7 @@
 
 End-to-end exploratory analysis for a retail operations team: compare sales and profit by category, region, and customer segment; monitor order statuses and shipping lag; and turn the result into a filterable dashboard.
 
-> **Data notice:** The original Superstore dataset was generated with Faker and random values. The bundled 878-order snapshot is synthetic, stripped of direct identifiers, and reconciled against the original supplied EDA results. No production company or customer impact is claimed. A native Power BI `.pbix` has not been supplied; the interactive Streamlit application works now, and the Power BI fact table, DAX, relationships and visual build instructions are provided.
+> **Data notice:** The original Superstore dataset was generated with Faker and random values. The bundled 878-order snapshot is synthetic, stripped of direct identifiers, and reconciled against the original supplied EDA results. No production company or customer impact is claimed. The original `.pbix` was not supplied. A new native Power BI Project (PBIP/PBIR) is included with three report pages and a semantic model; static validation has passed, but opening/refreshing in Windows Power BI Desktop remains unverified. The Streamlit application was executed and tested.
 
 ![Aggregate portfolio overview](docs/overview.svg)
 
@@ -76,9 +76,9 @@ This deliberately uses realistic-but-fictional categories/status proportions, co
 
 ## Power BI report build
 
-The [Power BI-ready fact CSV](sample_data/orders_for_powerbi.csv) can be imported directly into Power BI Desktop. The [Power BI implementation guide](docs/powerbi.md) includes the date table, typed fields, relationships, DAX measures, three report pages and verification checklist.
+Open [`powerbi/AnalytIQ.pbip`](powerbi/AnalytIQ.pbip) **from a full local clone or extracted ZIP** in a current Windows Power BI Desktop release, then select **Refresh**. The project contains 3 pages (executive, categories/segments, operations), 21 visual definitions, 13 DAX measures, an import model and a Date relationship. Its default Power Query source embeds the bundled sanitized synthetic CSV; optionally set the DataFilePath parameter to a local Power BI-ready CSV.
 
-The browser and Streamlit dashboards are **not** Power BI exports. The native report remains pending until built in Power BI Desktop or the original report file is provided.
+The [Power BI implementation guide](docs/powerbi.md) includes open/refresh steps, independent rebuild instructions and a verification checklist. The PBIR definition passed local official static validation; Desktop rendering, DAX execution, and refresh were **not** verified on Linux. It is a genuine text-based native project, not a fabricated .pbix. The browser and Streamlit dashboards are separate previews.
 
 ## What was improved
 
@@ -97,7 +97,8 @@ sample_data/                            # Sanitized synthetic snapshot + Power B
 reports/original_snapshot.json          # Aggregate results
 sql/analysis.sql                        # Business analysis queries
 docs/                                   # Data contract, visual preview, Power BI build
-tests/                                  # Data integrity, generator and UI tests
+tests/                                  # Data integrity, generator, UI and native definitions
+powerbi/                                # Native PBIP/PBIR report + TMSL semantic model
 ```
 
 ## Limitations
