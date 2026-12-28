@@ -1,0 +1,1 @@
+"""AnalytIQ retail analytics pipeline."""
