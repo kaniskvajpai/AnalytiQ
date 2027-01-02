@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "8c9e9ef3ba785cfc8491",
+  "position": {
+    "x": 24,
+    "y": 256,
+    "width": 740,
+    "height": 428,
+    "z": 2584,
+    "tabOrder": 2584
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Date.Month",
+              "nativeQueryRef": "Month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Gross Booked GBP"
+                }
+              },
+              "queryRef": "FactRetail.Gross Booked GBP",
+              "nativeQueryRef": "Gross Booked GBP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Net Booked GBP"
+                }
+              },
+              "queryRef": "FactRetail.Net Booked GBP",
+              "nativeQueryRef": "Net Booked GBP"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monthly booked values (GBP; not audited revenue)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

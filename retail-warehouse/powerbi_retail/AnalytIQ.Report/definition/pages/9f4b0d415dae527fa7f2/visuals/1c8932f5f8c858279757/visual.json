@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "1c8932f5f8c858279757",
+  "position": {
+    "x": 24,
+    "y": 20,
+    "width": 1232,
+    "height": 116,
+    "z": 224,
+    "tabOrder": 224
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Gross Booked GBP"
+                }
+              },
+              "queryRef": "FactRetail.Gross Booked GBP",
+              "nativeQueryRef": "Gross Booked GBP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Net Booked GBP"
+                }
+              },
+              "queryRef": "FactRetail.Net Booked GBP",
+              "nativeQueryRef": "Net Booked GBP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Average Booked Invoice GBP"
+                }
+              },
+              "queryRef": "FactRetail.Average Booked Invoice GBP",
+              "nativeQueryRef": "Average Booked Invoice GBP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Known Sale Customers"
+                }
+              },
+              "queryRef": "FactRetail.Known Sale Customers",
+              "nativeQueryRef": "Known Sale Customers"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

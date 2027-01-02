@@ -1,0 +1,13 @@
+test_changed_source_rejected_and_previous_state_untouched (test_warehouse.PipelineTests.test_changed_source_rejected_and_previous_state_untouched) ... ok
+test_failed_batch_rollback_and_retry (test_warehouse.PipelineTests.test_failed_batch_rollback_and_retry) ... ok
+test_immutable_lake_tamper_detected (test_warehouse.PipelineTests.test_immutable_lake_tamper_detected) ... ok
+test_incremental_dedup_quarantine_and_exact_value (test_warehouse.PipelineTests.test_incremental_dedup_quarantine_and_exact_value) ... ok
+test_next_and_noop_export_preserved (test_warehouse.PipelineTests.test_next_and_noop_export_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.822s
+
+OK
+{"batches": [{"period": "2010-12", "status": "committed", "rows": 5, "silver": 4, "gold": 4, "quarantine": 1}], "run_id": "20270102T150426_1d0a6f9e", "checks": {"bronze_rows": 5, "silver_rows": 4, "quarantine_rows": 1, "gold_rows": 4, "aggregate_rows": 4, "loaded_periods": 1}, "kpis": {"line_rows": 4, "sale_invoices": 1, "known_sale_customers": 1, "gross_4dp": 60000, "cancel_4dp": 15000, "net_4dp": 45000, "adjustment_4dp": 0, "duplicate_candidates": 1, "missing_customer_lines": 1, "zero_price_lines": 1, "adjustment_lines": 0, "first_period": "2010-12", "last_period": "2010-12"}}
+{"batches": [{"period": "2011-01", "status": "committed", "rows": 2, "silver": 2, "gold": 2, "quarantine": 0}], "run_id": "20270102T150427_dda445e5", "checks": {"bronze_rows": 7, "silver_rows": 6, "quarantine_rows": 1, "gold_rows": 6, "aggregate_rows": 6, "loaded_periods": 2}, "kpis": {"line_rows": 6, "sale_invoices": 2, "known_sale_customers": 1, "gross_4dp": 105000, "cancel_4dp": 15000, "net_4dp": 90000, "adjustment_4dp": -20, "duplicate_candidates": 1, "missing_customer_lines": 1, "zero_price_lines": 1, "adjustment_lines": 1, "first_period": "2010-12", "last_period": "2011-01"}}
+{"batches": [], "status": "no new batch; existing verified export kept"}

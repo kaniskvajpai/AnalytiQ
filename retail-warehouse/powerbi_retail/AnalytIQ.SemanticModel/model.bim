@@ -1,0 +1,455 @@
+{
+  "name": "AnalytiQ Retail Warehouse",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-GB",
+    "sourceQueryCulture": "en-GB",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": false
+    },
+    "tables": [
+      {
+        "name": "FactRetail",
+        "columns": [
+          {
+            "name": "line_id",
+            "dataType": "int64",
+            "sourceColumn": "line_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sale_date",
+            "dataType": "dateTime",
+            "sourceColumn": "sale_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "invoice_no",
+            "dataType": "string",
+            "sourceColumn": "invoice_no",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_code",
+            "dataType": "string",
+            "sourceColumn": "product_code",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "product_label",
+            "dataType": "string",
+            "sourceColumn": "product_label",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "customer_key",
+            "dataType": "string",
+            "sourceColumn": "customer_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "line_kind",
+            "dataType": "string",
+            "sourceColumn": "line_kind",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "amount_4dp",
+            "dataType": "int64",
+            "sourceColumn": "amount_4dp",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "gross_4dp",
+            "dataType": "int64",
+            "sourceColumn": "gross_4dp",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "cancel_4dp",
+            "dataType": "int64",
+            "sourceColumn": "cancel_4dp",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "net_4dp",
+            "dataType": "int64",
+            "sourceColumn": "net_4dp",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "duplicate_candidate",
+            "dataType": "int64",
+            "sourceColumn": "duplicate_candidate",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "product_key",
+            "dataType": "string",
+            "sourceColumn": "product_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Gross Booked GBP",
+            "expression": "DIVIDE ( SUM ( FactRetail[gross_4dp] ), 10000 )",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Cancellation GBP",
+            "expression": "DIVIDE ( SUM ( FactRetail[cancel_4dp] ), 10000 )",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Net Booked GBP",
+            "expression": "DIVIDE ( SUM ( FactRetail[net_4dp] ), 10000 )",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Sale Invoices",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( FactRetail[invoice_no] ), KEEPFILTERS ( FactRetail[line_kind] = \"sale\" ) )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Known Sale Customers",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( FactRetail[customer_key] ), KEEPFILTERS ( FactRetail[line_kind] = \"sale\" ), KEEPFILTERS ( FactRetail[customer_key] <> BLANK() ) )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Average Booked Invoice GBP",
+            "expression": "DIVIDE ( [Gross Booked GBP], [Sale Invoices] )",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Cancellation Value %",
+            "expression": "DIVIDE ( [Cancellation GBP], [Gross Booked GBP] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Recorded Lines",
+            "expression": "COUNTROWS ( FactRetail )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Duplicate Candidates Kept",
+            "expression": "SUM ( FactRetail[duplicate_candidate] )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missing Customer Lines",
+            "expression": "CALCULATE ( [Recorded Lines], KEEPFILTERS ( FactRetail[customer_key] = BLANK() ) )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Zero Price Lines",
+            "expression": "CALCULATE ( [Recorded Lines], KEEPFILTERS ( FactRetail[line_kind] = \"zero_price\" ) )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Adjustment Lines",
+            "expression": "CALCULATE ( [Recorded Lines], KEEPFILTERS ( FactRetail[line_kind] = \"adjustment\" ) )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Adjustment GBP",
+            "expression": "DIVIDE ( CALCULATE ( SUM ( FactRetail[amount_4dp] ), KEEPFILTERS ( FactRetail[line_kind] = \"adjustment\" ) ), 10000 )",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Top 10 Product GBP",
+            "expression": "IF ( RANKX ( ALLSELECTED ( Product[display] ), [Gross Booked GBP], , DESC, DENSE ) <= 10, [Gross Booked GBP], BLANK() )",
+            "formatString": "£#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactRetail",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    UseWarehouse = Text.Trim(WarehouseConnection) <> \"\",",
+                "    DataFile = Binary.Buffer(File.Contents(DataFilePath)),",
+                "    Imported = if UseWarehouse then Odbc.Query(WarehouseConnection, \"SELECT f.line_id,d.calendar_date AS sale_date,f.invoice_no,f.product_code,p.product_label,f.country_key AS country,f.customer_key,f.line_kind,f.quantity,f.amount_4dp,f.gross_4dp,f.cancel_4dp,f.net_4dp,CAST(f.duplicate_candidate AS INTEGER) AS duplicate_candidate FROM gold.fact_retail_line f JOIN gold.dim_date d USING(date_key) JOIN gold.dim_product p USING(product_code) ORDER BY line_id\") else Table.PromoteHeaders(Csv.Document(DataFile, [Delimiter=\",\", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Imported, {{\"line_id\", Int64.Type}, {\"sale_date\", type date}, {\"invoice_no\", type text}, {\"product_code\", type text}, {\"product_label\", type text}, {\"country\", type text}, {\"customer_key\", type text}, {\"line_kind\", type text}, {\"quantity\", Int64.Type}, {\"amount_4dp\", Int64.Type}, {\"gross_4dp\", Int64.Type}, {\"cancel_4dp\", Int64.Type}, {\"net_4dp\", Int64.Type}, {\"duplicate_candidate\", Int64.Type}}, \"en-US\"),",
+                "    Missing = Table.ReplaceValue(Typed, \"\", null, Replacer.ReplaceValue, {\"customer_key\"}),",
+                "    Keyed = Table.AddColumn(Missing, \"product_key\", each Binary.ToText(Text.ToBinary([product_code], TextEncoding.Utf8, false), BinaryEncoding.Hex), type text)",
+                "in",
+                "    Keyed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Date",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "isKey": true,
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "YearMonthSort"
+          },
+          {
+            "name": "YearMonthSort",
+            "dataType": "int64",
+            "sourceColumn": "YearMonthSort",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Start = List.Min(FactRetail[sale_date]),",
+                "    Finish = List.Max(FactRetail[sale_date]),",
+                "    Days = Table.FromList(List.Dates(Start, Duration.Days(Finish - Start) + 1, #duration(1,0,0,0)), Splitter.SplitByNothing(), {\"Date\"}),",
+                "    Typed = Table.TransformColumnTypes(Days, {{\"Date\", type date}}),",
+                "    Month = Table.AddColumn(Typed, \"Month\", each Date.ToText([Date], \"yyyy-MM\"), type text),",
+                "    Sort = Table.AddColumn(Month, \"YearMonthSort\", each Date.Year([Date])*100+Date.Month([Date]), Int64.Type)",
+                "in",
+                "    Sort"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "Product",
+        "columns": [
+          {
+            "name": "product_code",
+            "dataType": "string",
+            "sourceColumn": "product_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_label",
+            "dataType": "string",
+            "sourceColumn": "product_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "display",
+            "dataType": "string",
+            "sourceColumn": "display",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_key",
+            "dataType": "string",
+            "sourceColumn": "product_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Selected = Table.SelectColumns(FactRetail, {\"product_code\",\"product_label\",\"product_key\"}),",
+                "    Distinct = Table.Distinct(Selected, {\"product_key\"}),",
+                "    Folded = Table.AddColumn(Distinct, \"folded_code\", each Text.Upper(Text.Trim([product_code]), \"en-US\"), type text),",
+                "    Counts = Table.Group(Folded, {\"folded_code\"}, {{\"variant_count\", each Table.RowCount(_), Int64.Type}}),",
+                "    Joined = Table.NestedJoin(Folded, {\"folded_code\"}, Counts, {\"folded_code\"}, \"CodeCounts\", JoinKind.LeftOuter),",
+                "    Expanded = Table.ExpandTableColumn(Joined, \"CodeCounts\", {\"variant_count\"}, {\"variant_count\"}),",
+                "    Display = Table.AddColumn(Expanded, \"display\", each [product_code] & \" · \" & [product_label] & (if [variant_count] > 1 then \" [\" & [product_key] & \"]\" else \"\"), type text),",
+                "    Final = Table.RemoveColumns(Display, {\"folded_code\",\"variant_count\"})",
+                "in",
+                "    Final"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Country",
+        "columns": [
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "summarizeBy": "none",
+            "isKey": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Country",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Selected = Table.SelectColumns(FactRetail, {\"country\"}),",
+                "    Distinct = Table.Distinct(Selected, {\"country\"}),",
+                "    Valid = Table.SelectRows(Distinct, each [country] <> null)",
+                "in",
+                "    Valid"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "LineKind",
+        "columns": [
+          {
+            "name": "line_kind",
+            "dataType": "string",
+            "sourceColumn": "line_kind",
+            "summarizeBy": "none",
+            "isKey": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "LineKind",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Selected = Table.SelectColumns(FactRetail, {\"line_kind\"}),",
+                "    Distinct = Table.Distinct(Selected, {\"line_kind\"}),",
+                "    Valid = Table.SelectRows(Distinct, each [line_kind] <> null)",
+                "in",
+                "    Valid"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Customer",
+        "columns": [
+          {
+            "name": "customer_key",
+            "dataType": "string",
+            "sourceColumn": "customer_key",
+            "summarizeBy": "none",
+            "isKey": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Selected = Table.SelectColumns(FactRetail, {\"customer_key\"}),",
+                "    Distinct = Table.Distinct(Selected, {\"customer_key\"}),",
+                "    Valid = Table.SelectRows(Distinct, each [customer_key] <> null)",
+                "in",
+                "    Valid"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "FactDate",
+        "fromTable": "FactRetail",
+        "fromColumn": "sale_date",
+        "toTable": "Date",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "ProductFact",
+        "fromTable": "FactRetail",
+        "fromColumn": "product_key",
+        "toTable": "Product",
+        "toColumn": "product_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "CountryFact",
+        "fromTable": "FactRetail",
+        "fromColumn": "country",
+        "toTable": "Country",
+        "toColumn": "country",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "LineKindFact",
+        "fromTable": "FactRetail",
+        "fromColumn": "line_kind",
+        "toTable": "LineKind",
+        "toColumn": "line_kind",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "CustomerFact",
+        "fromTable": "FactRetail",
+        "fromColumn": "customer_key",
+        "toTable": "Customer",
+        "toColumn": "customer_key",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFilePath",
+        "kind": "m",
+        "expression": "\"artifacts/current/retail_for_powerbi.csv\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=false]"
+      },
+      {
+        "name": "WarehouseConnection",
+        "kind": "m",
+        "expression": "\"\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=false]"
+      }
+    ]
+  }
+}

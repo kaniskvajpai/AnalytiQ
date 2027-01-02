@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "a541bc035aaf5a3fbf79",
+  "position": {
+    "x": 778,
+    "y": 256,
+    "width": 478,
+    "height": 428,
+    "z": 3338,
+    "tabOrder": 3338
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Country"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "Country.country",
+              "nativeQueryRef": "country"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Net Booked GBP"
+                }
+              },
+              "queryRef": "FactRetail.Net Booked GBP",
+              "nativeQueryRef": "Net Booked GBP"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Net booked value by country'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

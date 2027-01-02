@@ -1,0 +1,9 @@
+{
+  "actual_scheduled_local_runs": 2,
+  "first_period": "2010-12",
+  "second_period": "2011-01",
+  "loaded_rows": 77628,
+  "gold_rows": 77628,
+  "status": "pass",
+  "note": "Actual one-second bounded process scheduler against two real historical batches; Windows Task Scheduler registration and Power BI Service refresh are not executed."
+}

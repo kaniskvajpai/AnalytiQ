@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f4f514ad77d5533b896b",
+  "position": {
+    "x": 24,
+    "y": 20,
+    "width": 1232,
+    "height": 116,
+    "z": 224,
+    "tabOrder": 224
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Recorded Lines"
+                }
+              },
+              "queryRef": "FactRetail.Recorded Lines",
+              "nativeQueryRef": "Recorded Lines"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Duplicate Candidates Kept"
+                }
+              },
+              "queryRef": "FactRetail.Duplicate Candidates Kept",
+              "nativeQueryRef": "Duplicate Candidates Kept"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Missing Customer Lines"
+                }
+              },
+              "queryRef": "FactRetail.Missing Customer Lines",
+              "nativeQueryRef": "Missing Customer Lines"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Zero Price Lines"
+                }
+              },
+              "queryRef": "FactRetail.Zero Price Lines",
+              "nativeQueryRef": "Zero Price Lines"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRetail"
+                    }
+                  },
+                  "Property": "Adjustment Lines"
+                }
+              },
+              "queryRef": "FactRetail.Adjustment Lines",
+              "nativeQueryRef": "Adjustment Lines"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
