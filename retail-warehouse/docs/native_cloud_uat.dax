@@ -1,8 +1,0 @@
-EVALUATE
-UNION(
-    ROW("Context", "All", "Rows", [Recorded Lines], "Net GBP", [Net Booked GBP]),
-    CALCULATETABLE(ROW("Context", "UK", "Rows", [Recorded Lines], "Net GBP", [Net Booked GBP]), Country[country] = "United Kingdom"),
-    CALCULATETABLE(ROW("Context", "France", "Rows", [Recorded Lines], "Net GBP", [Net Booked GBP]), Country[country] = "France"),
-    CALCULATETABLE(ROW("Context", "Nov 2011", "Rows", [Recorded Lines], "Net GBP", [Net Booked GBP]), 'Date'[Month] = "2011-11"),
-    CALCULATETABLE(ROW("Context", "UK Nov", "Rows", [Recorded Lines], "Net GBP", [Net Booked GBP]), Country[country] = "United Kingdom", 'Date'[Month] = "2011-11")
-)
