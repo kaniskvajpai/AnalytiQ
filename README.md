@@ -4,7 +4,7 @@
 
 An end-to-end batch data engineering and analytics portfolio project. Processed **541,909** historical UK online retail transaction lines through an incremental warehouse and reconciled local and cloud reporting.
 
-[**Project source and reproduction guide**](retail-warehouse/README.md) · [Architecture](retail-warehouse/docs/architecture.md) · [Cloud integration](retail-warehouse/cloud/README.md) · [Validation evidence](retail-warehouse/docs/native_validation.md)
+[**Live dashboard demo**](https://kaniskvajpai.github.io/AnalytiQ/) · [**Project source and reproduction guide**](retail-warehouse/README.md) · [Architecture](retail-warehouse/docs/architecture.md) · [Cloud integration](retail-warehouse/cloud/README.md) · [Validation evidence](retail-warehouse/docs/native_validation.md)
 
 ## Retail performance
 
